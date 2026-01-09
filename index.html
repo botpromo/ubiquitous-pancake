@@ -1,0 +1,116 @@
+<!doctype html> <html lang="en"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width,initial-scale=1" /> <title>777 Slot — Demo Casino (Educational)</title> <link rel="stylesheet" href="styles.css"> <meta name="description" content="777 Slot - Demo casino for educational/simulation purposes. No real money." /> </head> <body> <header class="topbar"> <div class="brand"> <div class="logo">777</div> <div class="title">777 Slot <span class="demo-tag">DEMO</span></div> </div> <div class="top-actions"> <div id="live-balance" class="balance">₹0</div> <button id="btn-login" class="btn neon small">Login / Register</button> <button id="btn-logout" class="btn neon small hidden">Logout</button> <button id="btn-wallet" class="btn neon small">Wallet</button> </div> </header> <nav class="navbar" id="navbar"> <button class="nav-item active" data-section="home"> <svg viewBox="0 0 24 24"><path d="M12 3l10 9h-3v9h-6v-6h-2v6H5v-9H2z"/></svg> <span>Home</span> </button> <button class="nav-item" data-section="games"> <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm9 5h-4v14h4zM7 7H3v14h4zM13 11h-2v10h2z"/></svg> <span>Games</span> </button> <button class="nav-item" data-section="wallet"> <svg viewBox="0 0 24 24"><path d="M2 6h20v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM22 8h-4v2h4z"/></svg> <span>Wallet</span> </button> <button class="nav-item" data-section="account"> <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm-9 10a9 9 0 0 1 18 0z"/></svg> <span>Account</span> </button> </nav> <main class="container"> <section id="home" class="page active"> <div class="hero"> <div class="hero-left"> <h1>Welcome to <span class="neon-text">777 Slot</span></h1> <p class="lead">A colorful, neon demo casino for learning and simulation only.<br><strong>No real money or payments.</strong></p> <div class="cta-row"> <button class="btn neon large" id="enter-games">Play Games</button> <button class="btn ghost large" id="show-account">My Account</button> </div> </div> <div class="hero-right"> <div class="card demo-card glow"> <div class="card-header">Top Winner (Demo)</div> <div class="card-body big">₹999</div> <div class="card-footer">Try your luck — education only</div> </div> <div class="warning"> <strong>Warning:</strong> This is a demo website for learning purposes only. </div> </div> </div>
+Code
+  <div class="features">
+    <div class="feature neon-card">
+      <h3>Simulated Wallet</h3>
+      <p>Deposit / Withdraw are simulated. Live balance shows everywhere.</p>
+    </div>
+    <div class="feature neon-card">
+      <h3>Referral</h3>
+      <p>Invite friends. Referrer gets ₹2 demo on successful signup via code.</p>
+    </div>
+    <div class="feature neon-card">
+      <h3>Games</h3>
+      <p>Plan Crash, Mines, Color Prediction — simple demo rules & animations.</p>
+    </div>
+  </div>
+</section>
+
+<section id="games" class="page">
+  <div class="games-grid">
+    <div class="game-card" id="game-crash">
+      <h2>Plan Crash</h2>
+      <p>Place a bet and spin — try to win before it crashes!</p>
+      <div class="input-row">
+        <input type="number" id="crash-bet" placeholder="Bet ₹" min="1">
+        <button class="btn neon" id="crash-spin">Spin</button>
+      </div>
+      <div class="crash-area">
+        <div class="multiplier" id="crash-mult">x1.00</div>
+        <div class="crash-bar" id="crash-bar"><div class="crash-progress" id="crash-progress"></div></div>
+        <div id="crash-result" class="result"></div>
+      </div>
+    </div>
+
+    <div class="game-card" id="game-mines">
+      <h2>Mines</h2>
+      <p>Pick safe cells. Hitting a mine loses your bet.</p>
+      <div class="input-row">
+        <input type="number" id="mines-bet" placeholder="Bet ₹" min="1">
+        <button class="btn neon" id="mines-start">Start</button>
+      </div>
+      <div id="mines-board" class="mines-board"></div>
+      <div id="mines-result" class="result"></div>
+    </div>
+
+    <div class="game-card" id="game-color">
+      <h2>Color Prediction</h2>
+      <p>Pick a color. Guess correctly to win big.</p>
+      <div class="input-row">
+        <input type="number" id="color-bet" placeholder="Bet ₹" min="1">
+      </div>
+      <div class="color-pick">
+        <button class="color-btn red" data-color="red">Red</button>
+        <button class="color-btn green" data-color="green">Green</button>
+        <button class="color-btn blue" data-color="blue">Blue</button>
+        <button class="color-btn yellow" data-color="yellow">Yellow</button>
+      </div>
+      <div id="color-result" class="result"></div>
+    </div>
+  </div>
+</section>
+
+<section id="wallet" class="page">
+  <div class="wallet-panel neon-card">
+    <h2>Wallet</h2>
+    <div class="wallet-row">
+      <div>
+        <div class="label">Balance</div>
+        <div id="wallet-balance" class="big">₹0</div>
+      </div>
+      <div class="actions-col">
+        <button class="btn neon" id="deposit-btn">Deposit (Simulated)</button>
+        <button class="btn ghost" id="withdraw-btn">Withdraw (Simulated)</button>
+      </div>
+    </div>
+
+    <div class="tx-list" id="tx-list"></div>
+  </div>
+</section>
+
+<section id="account" class="page">
+  <div class="account-panel neon-card">
+    <h2>Account</h2>
+    <div class="acct-row">
+      <div>
+        <div class="label">Username</div>
+        <div id="acct-username" class="big">—</div>
+      </div>
+      <div>
+        <div class="label">Referral Code</div>
+        <div class="ref-row">
+          <div id="acct-refcode" class="refcode">—</div>
+          <button class="btn small" id="copy-ref">Copy</button>
+        </div>
+        <div class="small muted">Share with friends: site_url?ref=YOURCODE</div>
+      </div>
+    </div>
+
+    <div class="acct-stats">
+      <div>
+        <div class="label">Balance</div>
+        <div id="acct-balance" class="big">₹0</div>
+      </div>
+      <div>
+        <div class="label">Referral Earnings</div>
+        <div id="acct-ref-earn" class="big">₹0</div>
+      </div>
+    </div>
+
+    <div class="history neon-card small-card">
+      <h3>Referral History</h3>
+      <ul id="ref-history"></ul>
+    </div>
+  </div>
+</section>
+
